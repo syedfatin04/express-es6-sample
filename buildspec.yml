@@ -18,4 +18,8 @@ phases:
 artifacts:
   files:
     - '**/*'
-  # node_modules is included, so Elastic Beanstalk does not reinstall and babel/dev tools stay available
+  exclude-paths:
+    - 'node_modules/**/*'
+  # node_modules is NOT shipped: zipping breaks the node_modules/.bin symlinks.
+  # The Test stage runs a clean npm install, and Elastic Beanstalk installs dependencies on deploy.
+  # dist-server/ (the compiled app) IS included, so "npm start" works on Beanstalk.
