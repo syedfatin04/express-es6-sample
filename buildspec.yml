@@ -1,0 +1,21 @@
+# Stage 2 - BUILD (CodeBuild project: express-es6-build). Put in the repo root.
+version: 0.2
+
+phases:
+  install:
+    runtime-versions:
+      nodejs: 20
+    commands:
+      - node -v && npm -v
+  pre_build:
+    commands:
+      - npm install
+  build:
+    commands:
+      - npm run build --if-present
+      - echo "Build completed on $(date)"
+
+artifacts:
+  files:
+    - '**/*'
+  # node_modules is included, so Elastic Beanstalk does not reinstall and babel/dev tools stay available

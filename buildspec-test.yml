@@ -1,0 +1,19 @@
+# Stage 3 - TEST (CodeBuild project: express-es6-test, buildspec name = buildspec-test.yml)
+version: 0.2
+
+phases:
+  install:
+    runtime-versions:
+      nodejs: 20
+  build:
+    commands:
+      - npm install
+      - npm run test --if-present
+      # smoke test: start the app and make sure the home page answers 200
+      - (PORT=8080 npm start > app.log 2>&1 &) && sleep 8
+      - curl -fsS http://localhost:8080/ | head -c 400
+      - echo "Smoke test passed"
+
+artifacts:
+  files:
+    - '**/*'
